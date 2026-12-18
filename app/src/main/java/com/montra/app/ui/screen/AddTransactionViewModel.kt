@@ -82,7 +82,7 @@ class AddTransactionViewModel @Inject constructor(
 
     fun setAmountText(text: String) = _uiState.update { it.copy(amountText = Money.formatInput(text, com.montra.app.domain.model.NumberFormatOption.INDONESIAN)) }
     fun setDescription(text: String) = _uiState.update { it.copy(description = text) }
-    fun setCategoryId(id: String) = _uiState.update { it.copy(categoryId = id) }
+    fun setCategoryId(id: String?) = _uiState.update { it.copy(categoryId = id) }
     fun setWalletId(id: String) = _uiState.update { it.copy(walletId = id) }
     fun setToWalletId(id: String) = _uiState.update { it.copy(toWalletId = id) }
     fun consumeSaved() = _uiState.update { it.copy(saved = false) }

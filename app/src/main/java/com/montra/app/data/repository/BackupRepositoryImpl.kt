@@ -137,7 +137,7 @@ class BackupRepositoryImpl @Inject constructor(
         contributionDao.upsertAll(data.contributions)
     }
 
-    private suspend fun categoryDepth(category: CategoryEntity, byId: Map<String, CategoryEntity>): Int {
+    private fun categoryDepth(category: CategoryEntity, byId: Map<String, CategoryEntity>): Int {
         var depth = 0
         var parent = category.parentId?.let { byId[it] }
         while (parent != null && depth < 8) {
@@ -210,7 +210,7 @@ class BackupRepositoryImpl @Inject constructor(
             var imported = 0
             var skipped = 0
 
-            fun resolveWallet(name: String): WalletEntity {
+            suspend fun resolveWallet(name: String): WalletEntity {
                 val key = name.lowercase()
                 wallets[key]?.let { return it }
                 val created = WalletEntity(
@@ -225,8 +225,8 @@ class BackupRepositoryImpl @Inject constructor(
 
             fun nextCategoryOrder(): Int = (categories.maxOfOrNull { it.sortOrder } ?: 0) + 1
 
-            fun resolveCategory(path: List<String>, type: String): CategoryEntity {
-                fun root(name: String): CategoryEntity {
+            suspend fun resolveCategory(path: List<String>, type: String): CategoryEntity {
+                suspend fun root(name: String): CategoryEntity {
                     categories.firstOrNull { it.type == type && it.parentId == null && it.name.equals(name, ignoreCase = true) }?.let { return it }
                     val created = CategoryEntity(clock.newId(), name, type, "other", 0xFF8A928B, null, nextCategoryOrder())
                     categoryDao.insert(created)
@@ -246,7 +246,7 @@ class BackupRepositoryImpl @Inject constructor(
                 return child
             }
 
-            fun resolvePaymentMethod(name: String): PaymentMethodEntity {
+            suspend fun resolvePaymentMethod(name: String): PaymentMethodEntity {
                 val key = name.lowercase()
                 methods[key]?.let { return it }
                 val created = PaymentMethodEntity(
