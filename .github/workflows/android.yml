@@ -1,0 +1,59 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The project gradle.properties is tuned for a low-memory local sandbox.
+      # CI machines get a normal heap so the Android/Kotlin toolchain does not OOM.
+      GRADLE_JVM_ARGS: "-Xmx3g -Dfile.encoding=UTF-8"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Assemble debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug "-Dorg.gradle.jvmargs=$GRADLE_JVM_ARGS"
+
+      - name: Run unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest "-Dorg.gradle.jvmargs=$GRADLE_JVM_ARGS"
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: montra-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: montra-test-reports
+          path: app/build/reports/tests/
+          if-no-files-found: ignore

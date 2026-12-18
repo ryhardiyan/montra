@@ -1,6 +1,7 @@
 package com.montra.app.di
 
 import com.montra.app.data.preferences.SettingsRepositoryImpl
+import com.montra.app.data.repository.BackupRepositoryImpl
 import com.montra.app.data.repository.BudgetRepositoryImpl
 import com.montra.app.data.repository.CategoryRepositoryImpl
 import com.montra.app.data.repository.DebtRepositoryImpl
@@ -9,6 +10,7 @@ import com.montra.app.data.repository.RecurringRepositoryImpl
 import com.montra.app.data.repository.SavingsGoalRepositoryImpl
 import com.montra.app.data.repository.TransactionRepositoryImpl
 import com.montra.app.data.repository.WalletRepositoryImpl
+import com.montra.app.domain.repository.BackupRepository
 import com.montra.app.domain.repository.BudgetRepository
 import com.montra.app.domain.repository.CategoryRepository
 import com.montra.app.domain.repository.DebtRepository
@@ -27,6 +29,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
+    @Binds @Singleton abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
     @Binds @Singleton abstract fun bindWalletRepository(impl: WalletRepositoryImpl): WalletRepository
     @Binds @Singleton abstract fun bindTransactionRepository(impl: TransactionRepositoryImpl): TransactionRepository
     @Binds @Singleton abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
