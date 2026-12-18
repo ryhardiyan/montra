@@ -1,5 +1,12 @@
 # MONTRA Changelog
 
+## Version 1.0.1
+- Added Dashboard, Wallets and Add Transaction screens (Compose + ViewModels)
+- Wired navigation (MontraNavHost) and app theme into MainActivity
+- Fixed WalletBalance imports and suspended DAO helpers
+- Added Developer information (in-app card + APK manifest metadata)
+- Added Gradle wrapper and GitHub Actions CI (debug APK + unit tests)
+
 ## Version 1.0.0
 
 ### Domain Layer

@@ -1,6 +1,9 @@
 package com.montra.app.ui.screen
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,9 +44,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.montra.app.R
 import com.montra.app.domain.format.Money
 import com.montra.app.domain.model.CurrencyOption
 import com.montra.app.domain.model.NumberFormatOption
@@ -126,7 +132,67 @@ fun DashboardScreen(
             } else {
                 item { WalletsScreen() }
             }
+
+            item { DeveloperCard() }
         }
+    }
+}
+
+@Composable
+private fun DeveloperCard() {
+    val context = LocalContext.current
+    fun openLink(uri: String) {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri))) }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MontraColors.surface)
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text(
+                text = stringResource(R.string.developer_label),
+                style = MaterialTheme.typography.bodySmall,
+                color = MontraColors.graySubtext
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.developer_name),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MontraColors.grayText
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            DeveloperLink(
+                label = stringResource(R.string.developer_website_label),
+                value = stringResource(R.string.developer_website),
+                onClick = { openLink("https://rahardiyan.sang.ceo/") }
+            )
+            DeveloperLink(
+                label = stringResource(R.string.developer_email_label),
+                value = stringResource(R.string.developer_email),
+                onClick = { openLink("mailto:ryhardev@gmail.com") }
+            )
+            DeveloperLink(
+                label = stringResource(R.string.developer_whatsapp_label),
+                value = stringResource(R.string.developer_whatsapp),
+                onClick = { openLink("https://wa.me/6282323780821") }
+            )
+        }
+    }
+}
+
+@Composable
+private fun DeveloperLink(label: String, value: String, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 6.dp)
+    ) {
+        Text(text = label, style = MaterialTheme.typography.bodySmall, color = MontraColors.graySubtext)
+        Text(text = value, style = MaterialTheme.typography.bodyMedium, color = MontraColors.emerald)
     }
 }
 

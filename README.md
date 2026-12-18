@@ -32,5 +32,11 @@ export ANDROID_HOME=<SDK>
 - Utang/piutang dicatat sebagai ADJUSTMENT; pembayaran juga ADJUSTMENT.
 - Target tabungan memakai wallet khusus (SAVINGS); setoran/penarikan dicatat sebagai TRANSFER.
 
+## Developer
+- **Rahardiyan Yoga Pratama (RyharDev)**
+- Website: https://rahardiyan.sang.ceo/
+- Email: ryhardev@gmail.com
+- WhatsApp: 082323780821
+
 ## Dokumentasi
 - `ARCHITECTURE.md`, `DATABASE.md`, `DESIGN_SYSTEM.md`, `CHANGELOG.md`

@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MONTRA</string>
+    <string name="developer_label">DEVELOPER</string>
+    <string name="developer_name">Rahardiyan Yoga Pratama (RyharDev)</string>
+    <string name="developer_website_label">Website</string>
+    <string name="developer_website">https://rahardiyan.sang.ceo/</string>
+    <string name="developer_email_label">Email</string>
+    <string name="developer_email">ryhardev@gmail.com</string>
+    <string name="developer_whatsapp_label">WhatsApp</string>
+    <string name="developer_whatsapp">082323780821</string>
 </resources>

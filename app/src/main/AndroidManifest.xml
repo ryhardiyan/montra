@@ -26,5 +26,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <meta-data android:name="developer" android:value="Rahardiyan Yoga Pratama (RyharDev)" />
+        <meta-data android:name="developer.website" android:value="https://rahardiyan.sang.ceo/" />
+        <meta-data android:name="developer.email" android:value="ryhardev@gmail.com" />
+        <meta-data android:name="developer.whatsapp" android:value="082323780821" />
     </application>
 </manifest>
